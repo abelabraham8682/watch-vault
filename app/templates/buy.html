@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="
+background: linear-gradient(135deg,#0f0f0f,#1c1c1c);
+min-height:100vh;
+padding:60px;
+color:white;
+font-family:Arial;
+">
+
+<div style="
+max-width:900px;
+margin:auto;
+background:rgba(255,255,255,0.05);
+backdrop-filter: blur(10px);
+border-radius:15px;
+padding:40px;
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+">
+
+<h1 style="
+font-size:32px;
+margin-bottom:30px;
+letter-spacing:1px;
+">
+Luxury Checkout
+</h1>
+
+{% for item in items %}
+
+<div style="
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid rgba(255,255,255,0.1);
+padding:20px 0;
+">
+
+<div style="display:flex; align-items:center; gap:20px;">
+
+<img src="{{ item.watch.image.url }}" 
+style="width:90px;height:90px;object-fit:cover;border-radius:10px;">
+
+<div>
+
+<h3 style="font-size:18px;">
+{{ item.watch.name }}
+</h3>
+
+<p style="color:#bbb;">
+{{ item.watch.brand }}
+</p>
+
+</div>
+
+</div>
+
+<div style="font-size:18px;font-weight:bold;">
+₹{{ item.watch.price }}
+</div>
+
+</div>
+
+{% endfor %}
+
+<div style="
+display:flex;
+justify-content:space-between;
+margin-top:30px;
+font-size:22px;
+font-weight:bold;
+">
+
+<span>Total</span>
+<span style="color:#4ade80;">₹{{ total }}</span>
+
+</div>
+
+<div style="text-align:center;margin-top:40px;">
+
+<button style="
+background:gold;
+color:black;
+padding:14px 40px;
+font-size:16px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-weight:bold;
+letter-spacing:1px;
+box-shadow:0 0 15px rgba(255,215,0,0.6);
+transition:0.3s;
+">
+
+Confirm Purchase
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

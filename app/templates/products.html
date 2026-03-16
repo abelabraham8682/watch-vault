@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div style="display:flex; gap:40px; padding:40px;">
+
+    <!-- Product Image -->
+    <div>
+        <img src="{{ watch.image.url }}" width="350">
+    </div>
+
+    <!-- Product Details -->
+    <div>
+
+        <h1>{{ watch.name }}</h1>
+
+        <h3>Brand: {{ watch.brand }}</h3>
+
+        <h2 style="color:green;">₹ {{ watch.price }}</h2>
+
+        <p>
+        This is a premium luxury watch designed with high precision and
+        elegant craftsmanship. Perfect for both casual and formal wear.
+        </p>
+
+        <br>
+
+        <a href="{% url 'add_to_cart' watch.id %}">
+            <button style="
+            background:black;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            cursor:pointer;">
+            Add to Cart
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

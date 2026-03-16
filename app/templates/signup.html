@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Signup</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#000,#1c1c1c,#111);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+
+width:400px;
+padding:40px;
+border-radius:15px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 40px rgba(0,0,0,0.8);
+text-align:center;
+color:white;
+
+}
+
+input{
+
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:none;
+border-radius:8px;
+background:#1f1f1f;
+color:white;
+
+}
+
+button{
+
+width:100%;
+padding:12px;
+background:gold;
+border:none;
+border-radius:25px;
+font-weight:bold;
+cursor:pointer;
+
+}
+
+a{
+
+color:gold;
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Create Account</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text" name="username" placeholder="Username" required>
+
+<input type="email" name="email" placeholder="Email" required>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+<button type="submit">Signup</button>
+
+</form>
+
+<p style="margin-top:15px">
+
+Already have an account ?
+<a href="/login/">Login</a>
+
+</p>
+
+</div>
+
+</body>
+
+</html>
